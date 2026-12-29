@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+/* ───────────────────────── Design tokens ─────────────────────────
+   Palette (per spec): deep navy, white/off-white, slate, subtle green accent.
+   Style: premium, minimal, technical, spacious. No neon, no heavy glass. */
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-navy-950: #070e1a;
+  --color-navy-900: #0b1424;
+  --color-navy-800: #111d33;
+  --color-navy-700: #1a2a47;
+  --color-navy-600: #26385c;
+
+  --color-canvas: #f7f8fa;
+  --color-surface: #ffffff;
+  --color-line: #e4e8ef;
+  --color-line-strong: #d3d9e3;
+
+  --color-ink: #0b1424;
+  --color-ink-soft: #3c4a60;
+  --color-muted: #6b7689;
+  --color-subtle: #98a2b3;
+
+  --color-accent-50: #ecfbf4;
+  --color-accent-100: #d2f5e4;
+  --color-accent-400: #3ecf8e;
+  --color-accent-500: #1fb877;
+  --color-accent-600: #12955f;
+  --color-accent-700: #0f774d;
+
+  --color-danger-50: #fef2f2;
+  --color-danger-500: #e5484d;
+  --color-danger-600: #cd2b31;
+  --color-warn-50: #fff8eb;
+  --color-warn-600: #b25e09;
+
+  --radius-xl: 14px;
+  --radius-2xl: 18px;
+  --radius-3xl: 24px;
+
+  --shadow-card: 0 1px 2px rgb(11 20 36 / 0.04), 0 1px 3px rgb(11 20 36 / 0.03);
+  --shadow-lift: 0 1px 2px rgb(11 20 36 / 0.04), 0 12px 32px -12px rgb(11 20 36 / 0.16);
+  --shadow-pop: 0 24px 64px -16px rgb(11 20 36 / 0.28);
+
+  --animate-fade-up: fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade-in: fade-in 0.3s ease both;
+  --animate-scale-in: scale-in 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-scan: scan 2.8s ease-in-out infinite;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes scale-in {
+    from { opacity: 0; transform: scale(0.97); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @keyframes scan {
+    0%, 100% { top: 8%; opacity: 0; }
+    10%, 90% { opacity: 1; }
+    50% { top: 92%; }
+  }
+}
+
+@layer base {
+  html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility; }
+  body { @apply bg-canvas text-ink font-sans; font-feature-settings: "cv11", "ss01"; }
+  ::selection { background: var(--color-accent-100); color: var(--color-navy-900); }
+  :focus-visible { outline: 2px solid var(--color-accent-500); outline-offset: 2px; }
+  button, [role="button"] { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+}
+
+@layer components {
+  .card {
+    @apply bg-surface border border-line rounded-2xl shadow-card;
+  }
+  .card-hover {
+    @apply transition-all duration-200 hover:shadow-lift hover:-translate-y-0.5 hover:border-line-strong;
+  }
+  .eyebrow {
+    @apply text-[11px] font-semibold uppercase tracking-[0.14em] text-muted;
+  }
+  .grid-bg {
+    background-image:
+      linear-gradient(to right, rgb(11 20 36 / 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(11 20 36 / 0.045) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+  .grid-bg-dark {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}

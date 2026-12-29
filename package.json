@@ -1,0 +1,12 @@
+{
+  "name": "flowqr-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "server": "npm run dev --prefix server",
+    "client": "npm run dev --prefix client",
+    "build:server": "npm run build --prefix server",
+    "build:client": "npm run build --prefix client",
+    "test:server": "npm run test --prefix server"
+  }
+}
