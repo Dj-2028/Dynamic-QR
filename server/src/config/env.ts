@@ -1,6 +1,10 @@
 import "dotenv/config";
 import { z } from "zod";
 
+const defaultQrBaseUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}/r`
+  : "http://localhost:5000/r";
+
 const envSchema = z
   .object({
     PORT: z.coerce.number().int().positive().default(5000),
@@ -9,7 +13,7 @@ const envSchema = z
     SUPABASE_SERVICE_ROLE_KEY: z.string().trim().optional().default(""),
     JWT_SECRET: z.string().min(32, "JWT_SECRET must be at least 32 characters"),
     FRONTEND_URL: z.string().default("http://localhost:5173"),
-    QR_BASE_URL: z.string().default("http://localhost:5000/r"),
+    QR_BASE_URL: z.string().default(defaultQrBaseUrl),
   })
   .superRefine((data, ctx) => {
     const hasUrl = data.SUPABASE_URL.length > 0;

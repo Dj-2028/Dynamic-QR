@@ -1,4 +1,5 @@
 import type { Request, Response } from "express";
+import { waitUntil } from "@vercel/functions";
 import { getDynamicQRByCode } from "../services/qr.service.js";
 import { recordScan } from "../services/analytics.service.js";
 import { redirectCodeSchema } from "../validators/schemas.js";
@@ -28,8 +29,10 @@ export async function handleRedirect(req: Request, res: Response) {
   res.set("Cache-Control", "no-store");
   res.redirect(302, qr.destinationUrl);
 
-  // Fire-and-forget: analytics must not delay the redirect.
-  recordScan(qr.id, req.get("user-agent"), req.get("referer")).catch((err) => {
-    console.error("Failed to record scan", err);
-  });
+  // Keep the serverless invocation alive until analytics recording finishes.
+  waitUntil(
+    recordScan(qr.id, req.get("user-agent"), req.get("referer")).catch((err) => {
+      console.error("Failed to record scan", err);
+    })
+  );
 }

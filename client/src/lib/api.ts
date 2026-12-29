@@ -3,7 +3,9 @@
  * is ever stored in JS — requests just include credentials.
  * Never put secrets in VITE_ variables; they are bundled into public JS.
  */
-const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL ?? "http://localhost:5000").replace(/\/+$/, "");
+const API_BASE_URL = (
+  import.meta.env.VITE_API_BASE_URL ?? (import.meta.env.PROD ? "" : "http://localhost:5000")
+).replace(/\/+$/, "");
 
 export class ApiError extends Error {
   readonly status: number;
